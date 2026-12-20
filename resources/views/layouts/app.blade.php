@@ -45,7 +45,7 @@
             color: inherit;
             cursor: pointer;
             font-family: inherit;
-            font-size: inherit;
+            font-size: 16px;
             font-weight: 500;
             padding: 13px 18px;
             text-align: left;
@@ -66,6 +66,36 @@
             height: 44px;
             width: auto;
         }
+
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown-panel {
+            background-color: rgb(255, 255, 255);
+            border-radius: 8px;
+            color: rgb(49, 49, 67);
+            left: 0;
+            max-height: calc(100vh - 80px);
+            min-width: 210px;
+            overflow-y: auto;
+            padding: 8px 0;
+            position: absolute;
+            top: calc(100% + 6px);
+            z-index: 1002;
+        }
+
+        .dropdown-item {
+            color: inherit;
+            display: block;
+            text-decoration: none;
+            padding: 10px 20px;
+            white-space: nowrap;
+        }
+
+        .dropdown-item:hover {
+            background-color: rgb(244, 245, 247);
+        }
     </style>
 </head>
 <body>
@@ -73,24 +103,67 @@
         <a class="brand" href="{{ route('app') }}" aria-label="Tricks">
             <x-icons.tricks_logo/>
         </a>
-        <button class="header-button expandable" type="button" aria-expanded="false">
-            <span>Chapters</span>
-            <x-icons.chevron_down/>
-        </button>
-        <button class="header-button expandable" type="button" aria-expanded="false">
-            <span>Games</span>
-            <x-icons.chevron_down/>
-        </button>
+        <div class="dropdown">
+            <button class="header-button expandable" type="button" aria-expanded="false">
+                <span>Chapters</span>
+                <x-icons.chevron_down/>
+            </button>
+            <div class="dropdown-panel" role="menu" hidden>
+                <a class="dropdown-item" role="menuitem" href="#">Fork</a>
+                <a class="dropdown-item" role="menuitem" href="#">Discovered Attack</a>
+                <a class="dropdown-item" role="menuitem" href="#">Pin</a>
+                <a class="dropdown-item" role="menuitem" href="#">Skewer</a>
+                <a class="dropdown-item" role="menuitem" href="#">Deflection</a>
+                <a class="dropdown-item" role="menuitem" href="#">Trapped Piece</a>
+                <a class="dropdown-item" role="menuitem" href="#">Removing the Guard</a>
+                <a class="dropdown-item" role="menuitem" href="#">Opening and Closing Lines</a>
+                <a class="dropdown-item" role="menuitem" href="#">Back-Rank Mate</a>
+                <a class="dropdown-item" role="menuitem" href="#">Pawn Promotion</a>
+                <a class="dropdown-item" role="menuitem" href="#">In-Between Moves</a>
+                <a class="dropdown-item" role="menuitem" href="#">Defensive Tactics</a>
+                <a class="dropdown-item" role="menuitem" href="#">Combinations</a>
+            </div>
+        </div>
+
+        <div class="dropdown">
+            <button class="header-button expandable" type="button" aria-expanded="false">
+                <span>Games</span>
+                <x-icons.chevron_down/>
+            </button>
+            <div class="dropdown-panel" role="menu" hidden>
+                <a class="dropdown-item" role="menuitem" href="#">Keitlinghaus - Kummerow · Recklinghausen 1997</a>
+                <a class="dropdown-item" role="menuitem" href="#">Shirov - Salov · Wijk aan Zee 1998</a>
+                <a class="dropdown-item" role="menuitem" href="#">Peng Zhaoqin - Krasenkow · Wijk aan Zee 2002</a>
+                <a class="dropdown-item" role="menuitem" href="#">S. Movsesian - B. Lalić · Olympiad, Elista 1998</a>
+            </div>
+        </div>
+
         <button class="header-button" type="button">Puzzle</button>
     </header>
     <main></main>
     <footer></footer>
     <script>
-        document.querySelectorAll('button.expandable').forEach((button) => {
-            button.addEventListener('click', (e) => {
-                e.currentTarget.ariaExpanded = e.currentTarget.ariaExpanded !== 'true';
-            });
-        });
+        {
+            const dropdowns = document.querySelectorAll('.dropdown');
+
+            const closeAllDropdowns = () => {
+                dropdowns.forEach((dropdown) => {
+                    dropdown.querySelector('button.expandable').ariaExpanded = 'false';
+                    dropdown.querySelector('.dropdown-panel').hidden = true;
+                });
+            }
+
+            document.addEventListener('click', (e) => {
+                const button = e.target.closest('button.expandable');
+                const panel = button?.closest('.dropdown')?.querySelector('.dropdown-panel');
+                const shouldShow = panel ? panel.hidden : false;
+                closeAllDropdowns();
+                if (shouldShow) {
+                    button.ariaExpanded = 'true';
+                    panel.hidden = false;
+                }
+            }); 
+        }
     </script>
 </body>
 </html>
