@@ -54,15 +54,25 @@
             background-color: rgba(255,255,255,0.08);
         }
         .brand {
-            font-size: 30px;
-            line-height: normal;
+            align-items: center;
+            color: inherit;
+            display: flex;
             padding: 0 33px;
+            text-decoration: none;
+        }
+
+        .brand svg {
+            display: block;
+            height: 44px;
+            width: auto;
         }
     </style>
 </head>
 <body>
     <header>
-        <div class="brand"><strong>Tricks</strong></div>
+        <a class="brand" href="{{ route('app') }}" aria-label="Tricks">
+            <x-icons.tricks_logo/>
+        </a>
         <button class="header-button expandable" type="button" aria-expanded="false">
             <span>Chapters</span>
             <x-icons.chevron_down/>

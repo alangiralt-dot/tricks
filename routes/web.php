@@ -6,4 +6,4 @@ Route::get('/', function () {
     return view('welcome');
 });
 
-Route::view('/app', 'layouts.app');
+Route::view('/app', 'layouts.app')->name('app');
