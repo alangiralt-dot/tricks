@@ -74,18 +74,21 @@
         .dropdown-panel {
             background-color: rgb(255, 255, 255);
             border-radius: 8px;
+            box-shadow: rgba(0, 0, 0, 0.06) 4px 13px 18px 0px;
             color: rgb(49, 49, 67);
             left: 0;
             max-height: calc(100vh - 80px);
             min-width: 210px;
+            outline: rgba(146, 146, 146, 0.18) solid 1px;
             overflow-y: auto;
-            padding: 8px 0;
+            padding: 6px;
             position: absolute;
             top: calc(100% + 6px);
             z-index: 1002;
         }
 
         .dropdown-item {
+            border-radius: 4px;
             color: inherit;
             display: block;
             text-decoration: none;
@@ -94,7 +97,7 @@
         }
 
         .dropdown-item:hover {
-            background-color: rgb(244, 245, 247);
+            background-color: rgba(165, 176, 192, 0.16);
         }
     </style>
 </head>
