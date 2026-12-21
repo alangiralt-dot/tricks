@@ -54,17 +54,9 @@
             background-color: rgba(255,255,255,0.08);
         }
         .brand {
-            align-items: center;
             color: inherit;
-            display: flex;
             padding: 0 33px;
             text-decoration: none;
-        }
-
-        .brand svg {
-            display: block;
-            height: 44px;
-            width: auto;
         }
 
         .dropdown {
@@ -116,8 +108,8 @@
 </head>
 <body>
     <header>
-        <a class="brand" href="{{ route('app') }}" aria-label="Tricks">
-            <x-icons.tricks_logo/>
+        <a class="brand" href="{{ route('app') }}" aria-label="tricks">
+            <x-icons.tricks_logo class="block-icon" height="43"/>
         </a>
         <nav class="header-nav">
             <div class="dropdown">
