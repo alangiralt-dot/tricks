@@ -104,6 +104,14 @@
             align-items: center;
             flex-grow: 1;
         }
+        .block-icon {
+            display: block;
+        }
+        .profile-button {
+            margin-right: 16px;
+            padding: 8px;
+        }
+
     </style>
 </head>
 <body>
@@ -149,6 +157,9 @@
 
             <button class="header-button" type="button">Puzzle</button>
         </nav>
+        <button class="header-button profile-button" type="button" aria-label="profile">
+            <x-icons.profile class="block-icon" height="35"/>
+        </button>
     </header>
     <main></main>
     <footer></footer>
