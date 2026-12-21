@@ -99,6 +99,11 @@
         .dropdown-item:hover {
             background-color: rgba(165, 176, 192, 0.16);
         }
+        .header-nav {
+            display: flex;
+            align-items: center;
+            flex-grow: 1;
+        }
     </style>
 </head>
 <body>
@@ -106,42 +111,44 @@
         <a class="brand" href="{{ route('app') }}" aria-label="Tricks">
             <x-icons.tricks_logo/>
         </a>
-        <div class="dropdown">
-            <button class="header-button expandable" type="button" aria-expanded="false">
-                <span>Chapters</span>
-                <x-icons.chevron_down/>
-            </button>
-            <div class="dropdown-panel" role="menu" hidden>
-                <a class="dropdown-item" role="menuitem" href="#">Fork</a>
-                <a class="dropdown-item" role="menuitem" href="#">Discovered Attack</a>
-                <a class="dropdown-item" role="menuitem" href="#">Pin</a>
-                <a class="dropdown-item" role="menuitem" href="#">Skewer</a>
-                <a class="dropdown-item" role="menuitem" href="#">Deflection</a>
-                <a class="dropdown-item" role="menuitem" href="#">Trapped Piece</a>
-                <a class="dropdown-item" role="menuitem" href="#">Removing the Guard</a>
-                <a class="dropdown-item" role="menuitem" href="#">Opening and Closing Lines</a>
-                <a class="dropdown-item" role="menuitem" href="#">Back-Rank Mate</a>
-                <a class="dropdown-item" role="menuitem" href="#">Pawn Promotion</a>
-                <a class="dropdown-item" role="menuitem" href="#">In-Between Moves</a>
-                <a class="dropdown-item" role="menuitem" href="#">Defensive Tactics</a>
-                <a class="dropdown-item" role="menuitem" href="#">Combinations</a>
+        <nav class="header-nav">
+            <div class="dropdown">
+                <button class="header-button expandable" type="button" aria-expanded="false">
+                    <span>Chapters</span>
+                    <x-icons.chevron_down/>
+                </button>
+                <div class="dropdown-panel" role="menu" hidden>
+                    <a class="dropdown-item" role="menuitem" href="#">Fork</a>
+                    <a class="dropdown-item" role="menuitem" href="#">Discovered Attack</a>
+                    <a class="dropdown-item" role="menuitem" href="#">Pin</a>
+                    <a class="dropdown-item" role="menuitem" href="#">Skewer</a>
+                    <a class="dropdown-item" role="menuitem" href="#">Deflection</a>
+                    <a class="dropdown-item" role="menuitem" href="#">Trapped Piece</a>
+                    <a class="dropdown-item" role="menuitem" href="#">Removing the Guard</a>
+                    <a class="dropdown-item" role="menuitem" href="#">Opening and Closing Lines</a>
+                    <a class="dropdown-item" role="menuitem" href="#">Back-Rank Mate</a>
+                    <a class="dropdown-item" role="menuitem" href="#">Pawn Promotion</a>
+                    <a class="dropdown-item" role="menuitem" href="#">In-Between Moves</a>
+                    <a class="dropdown-item" role="menuitem" href="#">Defensive Tactics</a>
+                    <a class="dropdown-item" role="menuitem" href="#">Combinations</a>
+                </div>
             </div>
-        </div>
 
-        <div class="dropdown">
-            <button class="header-button expandable" type="button" aria-expanded="false">
-                <span>Games</span>
-                <x-icons.chevron_down/>
-            </button>
-            <div class="dropdown-panel" role="menu" hidden>
-                <a class="dropdown-item" role="menuitem" href="#">Keitlinghaus - Kummerow · Recklinghausen 1997</a>
-                <a class="dropdown-item" role="menuitem" href="#">Shirov - Salov · Wijk aan Zee 1998</a>
-                <a class="dropdown-item" role="menuitem" href="#">Peng Zhaoqin - Krasenkow · Wijk aan Zee 2002</a>
-                <a class="dropdown-item" role="menuitem" href="#">S. Movsesian - B. Lalić · Olympiad, Elista 1998</a>
+            <div class="dropdown">
+                <button class="header-button expandable" type="button" aria-expanded="false">
+                    <span>Games</span>
+                    <x-icons.chevron_down/>
+                </button>
+                <div class="dropdown-panel" role="menu" hidden>
+                    <a class="dropdown-item" role="menuitem" href="#">Keitlinghaus - Kummerow · Recklinghausen 1997</a>
+                    <a class="dropdown-item" role="menuitem" href="#">Shirov - Salov · Wijk aan Zee 1998</a>
+                    <a class="dropdown-item" role="menuitem" href="#">Peng Zhaoqin - Krasenkow · Wijk aan Zee 2002</a>
+                    <a class="dropdown-item" role="menuitem" href="#">S. Movsesian - B. Lalić · Olympiad, Elista 1998</a>
+                </div>
             </div>
-        </div>
 
-        <button class="header-button" type="button">Puzzle</button>
+            <button class="header-button" type="button">Puzzle</button>
+        </nav>
     </header>
     <main></main>
     <footer></footer>
