@@ -35,7 +35,7 @@
             display: flex;
             gap: 7px;
         }
-        button.expandable[aria-expanded="true"] svg {
+        button.expandable[aria-expanded="true"] svg.chevron {
             transform: rotate(180deg);
         }
         .header-button {
@@ -115,7 +115,7 @@
             <div class="dropdown">
                 <button class="header-button expandable" type="button" aria-expanded="false">
                     <span>Chapters</span>
-                    <x-icons.chevron_down/>
+                    <x-icons.chevron_down class="chevron" height="8"/>
                 </button>
                 <div class="dropdown-panel" role="menu" hidden>
                     <a class="dropdown-item" role="menuitem" href="#">Fork</a>
@@ -137,7 +137,7 @@
             <div class="dropdown">
                 <button class="header-button expandable" type="button" aria-expanded="false">
                     <span>Games</span>
-                    <x-icons.chevron_down/>
+                    <x-icons.chevron_down class="chevron" height="8"/>
                 </button>
                 <div class="dropdown-panel" role="menu" hidden>
                     <a class="dropdown-item" role="menuitem" href="#">Keitlinghaus - Kummerow · Recklinghausen 1997</a>
