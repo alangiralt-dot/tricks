@@ -24,6 +24,7 @@
             display: flex;
             height: 78px;
             left: 0;
+            padding-right: 16px;
             position: fixed;
             top: 0;
             user-select: none;
@@ -68,7 +69,6 @@
             border-radius: 8px;
             box-shadow: rgba(0, 0, 0, 0.06) 4px 13px 18px 0px;
             color: rgb(49, 49, 67);
-            left: 0;
             max-height: calc(100vh - 80px);
             min-width: 210px;
             outline: rgba(146, 146, 146, 0.18) solid 1px;
@@ -78,7 +78,12 @@
             top: calc(100% + 6px);
             z-index: 1002;
         }
-
+        .left-aligned {
+            left: 0;
+        }
+        .right-aligned {
+            right: 0;
+        }
         .dropdown-item {
             border-radius: 4px;
             color: inherit;
@@ -100,15 +105,18 @@
             display: block;
         }
         .profile-button {
-            margin-right: 16px;
             padding: 8px;
         }
-
+        .icon-and-text {
+            align-items: center;
+            display: flex;
+            gap: 10px;
+        }
     </style>
 </head>
 <body>
     <header>
-        <a class="brand" href="{{ route('app') }}" aria-label="tricks">
+        <a class="brand" href="{{ route('app') }}" aria-label="Tricks">
             <x-icons.tricks_logo class="block-icon" height="43"/>
         </a>
         <nav class="header-nav">
@@ -117,7 +125,7 @@
                     <span>Chapters</span>
                     <x-icons.chevron_down class="chevron" height="8"/>
                 </button>
-                <div class="dropdown-panel" role="menu" hidden>
+                <div class="dropdown-panel left-aligned" role="menu" hidden>
                     <a class="dropdown-item" role="menuitem" href="#">Fork</a>
                     <a class="dropdown-item" role="menuitem" href="#">Discovered Attack</a>
                     <a class="dropdown-item" role="menuitem" href="#">Pin</a>
@@ -139,7 +147,7 @@
                     <span>Games</span>
                     <x-icons.chevron_down class="chevron" height="8"/>
                 </button>
-                <div class="dropdown-panel" role="menu" hidden>
+                <div class="dropdown-panel left-aligned" role="menu" hidden>
                     <a class="dropdown-item" role="menuitem" href="#">Keitlinghaus - Kummerow · Recklinghausen 1997</a>
                     <a class="dropdown-item" role="menuitem" href="#">Shirov - Salov · Wijk aan Zee 1998</a>
                     <a class="dropdown-item" role="menuitem" href="#">Peng Zhaoqin - Krasenkow · Wijk aan Zee 2002</a>
@@ -149,9 +157,27 @@
 
             <button class="header-button" type="button">Puzzle</button>
         </nav>
-        <button class="header-button profile-button" type="button" aria-label="profile">
-            <x-icons.profile class="block-icon" height="35"/>
-        </button>
+        
+        <div class="dropdown">
+            <button class="header-button expandable profile-button" type="button" aria-expanded="false" aria-label="Profile">
+                <x-icons.profile class="block-icon" height="35"/>
+                <x-icons.chevron_down class="chevron" height="8"/>
+            </button>
+            <div class="dropdown-panel right-aligned" role="menu" hidden>
+                <a class="dropdown-item icon-and-text" role="menuitem" href="#">
+                    <x-icons.settings width="20" height="20"/>
+                    <span>Settings</span>
+                </a>
+                <a class="dropdown-item icon-and-text" role="menuitem" href="#">
+                    <x-icons.dark_mode width="20" height="20"/>
+                    <span>Dark mode</span>
+                </a>
+                <a class="dropdown-item icon-and-text" role="menuitem" href="#">
+                    <x-icons.logout width="20" height="20"/>
+                    <span>Logout</span>
+                </a>
+            </div>
+        </div>
     </header>
     <main></main>
     <footer></footer>
